@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":enablePreCommit"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "gh CLI version passed to the github-cli orb setup command",
+      "managerFilePatterns": [
+        "/^\\.circleci/config\\.yml$/"
+      ],
+      "matchStrings": [
+        "version: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+      ],
+      "depNameTemplate": "cli/cli",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Leave the k3OS Dockerfile and build scripts alone",
+      "matchFileNames": [
+        "Dockerfile",
+        "scripts/**"
+      ],
+      "enabled": false
+    }
+  ]
+}

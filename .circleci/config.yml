@@ -2,8 +2,8 @@
 version: 2.1
 
 orbs:
-  github: circleci/github-cli@2
-  docker: circleci/docker@2
+  github: circleci/github-cli@3.0.1
+  docker: circleci/docker@4.0.2
 
 executors:
   arm64:
@@ -35,8 +35,8 @@ jobs:
       - checkout
       - docker/check:
           registry: ghcr.io
-          docker-username: CIRCLE_PROJECT_USERNAME
-          docker-password: GITHUB_TOKEN
+          docker_username: CIRCLE_PROJECT_USERNAME
+          docker_password: GITHUB_TOKEN
       - run:
           name: Docker build
           command: scripts/build
@@ -88,7 +88,7 @@ jobs:
                 image: $CIRCLE_PROJECT_USERNAME/${CIRCLE_PROJECT_REPONAME}
                 tag: $DOCKER_TAG
             - github/setup:
-                version: "2.43.1"
+                version: "2.108.0"
             - run:
                 name: Upload artifacts - $ARCH
                 command: >-
@@ -103,8 +103,8 @@ jobs:
     steps:
       - docker/check:
           registry: ghcr.io
-          docker-username: CIRCLE_PROJECT_USERNAME
-          docker-password: GITHUB_TOKEN
+          docker_username: CIRCLE_PROJECT_USERNAME
+          docker_password: GITHUB_TOKEN
       - run:
           name: Create multiarch manifest
           command: >-
@@ -124,7 +124,7 @@ jobs:
     resource_class: small
     steps:
       - github/setup:
-          version: "2.43.1"
+          version: "2.108.0"
       - checkout
       - run:
           name: Create draft release
