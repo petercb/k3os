@@ -14,6 +14,9 @@ if [ -z "${BRANCH}" ]; then
     fi
 fi
 
+# Docker tags can't contain "/" (e.g. feature/foo)
+BRANCH="${BRANCH//\//-}"
+
 GIT_TAG=${CIRCLE_TAG:-$(git tag -l --contains HEAD | head -n 1)}
 if [ -z "${GIT_TAG}" ]; then
     GIT_TAG="$(git describe --always --tags --abbrev=0)${BRANCH}${DIRTY}"
